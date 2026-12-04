@@ -63,7 +63,7 @@ export const projects = [
     sections: [
       ['The problem', 'A proposal can describe what a team agreed to deliver while a separate policy explains who must approve it. LORE brings documents, decisions and working rules into the same account so a reader can trace an answer back to its source.'],
       ['How it works', 'The browser sends selected documents to an Express API. The server extracts text and indexes it in SQLite. A question retrieves relevant passages, and a configured model uses them alongside project context to draft a response with sources.'],
-      ['What I changed', 'I adapted the MYND prototype for LORE, including the public landing page, browser navigation and document uploads. Individual files are added to the index. Selecting a folder updates that folder’s indexed snapshot. MYND supplies the underlying retrieval, memory, task and approval systems.'],
+      ['What I changed', 'My work on LORE focused on the public landing page, browser navigation and document uploads. Uploading an individual file adds it to the existing index. Selecting a folder refreshes the indexed snapshot for that folder.'],
       ['What to explore', 'The screenshots below follow an uploaded policy from the knowledge map into its extracted text. The repository also supports OpenAI-compatible local providers for running the question-answering workflow with a configured model.']
     ],
     flow: ['Upload a file or folder', 'Extract and index its text', 'Retrieve passages for a question', 'Inspect the answer and its sources'],
@@ -73,8 +73,7 @@ export const projects = [
       ['lore-document','Reading a source','Selecting a document exposes its extracted text, including the sample policy about two reviewers.']
     ],
     links: [
-      ['LORE on GitHub (access required)', 'https://github.com/edwieee/lore'],
-      ['Upstream MYND prototype', 'https://github.com/tobiadonadon1/myynd.prototype']
+      ['LORE on GitHub (access required)', 'https://github.com/edwieee/lore']
     ]
   },
   {

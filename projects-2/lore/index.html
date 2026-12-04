@@ -29,7 +29,7 @@
 <article><div class="v2-tools"><span>React</span><span>TypeScript</span><span>Express</span><span>SQLite FTS5</span></div>
 <section id="chapter-1"><h2>The problem</h2><p>A proposal can describe what a team agreed to deliver while a separate policy explains who must approve it. LORE brings documents, decisions and working rules into the same account so a reader can trace an answer back to its source.</p></section>
 <section id="chapter-2"><h2>How it works</h2><p>The browser sends selected documents to an Express API. The server extracts text and indexes it in SQLite. A question retrieves relevant passages, and a configured model uses them alongside project context to draft a response with sources.</p></section>
-<section id="chapter-3"><h2>What I changed</h2><p>I adapted the MYND prototype for LORE, including the public landing page, browser navigation and document uploads. Individual files are added to the index. Selecting a folder updates that folder’s indexed snapshot. MYND supplies the underlying retrieval, memory, task and approval systems.</p></section>
+<section id="chapter-3"><h2>What I changed</h2><p>My work on LORE focused on the public landing page, browser navigation and document uploads. Uploading an individual file adds it to the existing index. Selecting a folder refreshes the indexed snapshot for that folder.</p></section>
 <section id="chapter-4"><h2>What to explore</h2><p>The screenshots below follow an uploaded policy from the knowledge map into its extracted text. The repository also supports OpenAI-compatible local providers for running the question-answering workflow with a configured model.</p></section>
 <section id="flow"><h2>System flow</h2>
 <ol><li>Upload a file or folder</li><li>Extract and index its text</li><li>Retrieve passages for a question</li><li>Inspect the answer and its sources</li></ol></section>
@@ -39,8 +39,7 @@
     <figcaption><strong>Inside the knowledge map.</strong> The local verification account contains uploaded documents that can be opened from the list.</figcaption></figure>
 <figure><a href="../../assets/projects/lore-document.webp" aria-label="Open image: Reading a source"><img src="../../assets/projects/lore-document.webp" alt="Reading a source" loading="lazy"></a>
     <figcaption><strong>Reading a source.</strong> Selecting a document exposes its extracted text, including the sample policy about two reviewers.</figcaption></figure></section>
-<section id="sources"><h2>Sources</h2><a class="v2-source" href="https://github.com/edwieee/lore">LORE on GitHub (access required) <span aria-hidden="true">↗</span></a>
-<a class="v2-source" href="https://github.com/tobiadonadon1/myynd.prototype">Upstream MYND prototype <span aria-hidden="true">↗</span></a></section>
+<section id="sources"><h2>Sources</h2><a class="v2-source" href="https://github.com/edwieee/lore">LORE on GitHub (access required) <span aria-hidden="true">↗</span></a></section>
 </article></div></main>
 <nav class="v2-bar v2-end" aria-label="Project navigation"><a href="../../index.html#projects-2">← Projects 2.0</a><a href="../nattuvazhi/index.html">Next · Nattuvazhi →</a></nav></div>
 <footer class="portfolio-footer" id="colophon" aria-label="Portfolio footer">

@@ -26,10 +26,10 @@
   </div></div>
     <div class="article"><aside><span class="meta">Technology</span>
     <ul><li>React</li><li>TypeScript</li><li>Express</li><li>SQLite FTS5</li></ul>
-    <a class="source" href="https://github.com/edwieee/lore">LORE on GitHub (access required) <span class="arrow" aria-hidden="true">↗</span></a><a class="source" href="https://github.com/tobiadonadon1/myynd.prototype">Upstream MYND prototype <span class="arrow" aria-hidden="true">↗</span></a></aside>
+    <a class="source" href="https://github.com/edwieee/lore">LORE on GitHub (access required) <span class="arrow" aria-hidden="true">↗</span></a></aside>
     <div class="prose"><section><h2>The problem</h2><p>A proposal can describe what a team agreed to deliver while a separate policy explains who must approve it. LORE brings documents, decisions and working rules into the same account so a reader can trace an answer back to its source.</p></section>
 <section><h2>How it works</h2><p>The browser sends selected documents to an Express API. The server extracts text and indexes it in SQLite. A question retrieves relevant passages, and a configured model uses them alongside project context to draft a response with sources.</p></section>
-<section><h2>What I changed</h2><p>I adapted the MYND prototype for LORE, including the public landing page, browser navigation and document uploads. Individual files are added to the index. Selecting a folder updates that folder’s indexed snapshot. MYND supplies the underlying retrieval, memory, task and approval systems.</p></section>
+<section><h2>What I changed</h2><p>My work on LORE focused on the public landing page, browser navigation and document uploads. Uploading an individual file adds it to the existing index. Selecting a folder refreshes the indexed snapshot for that folder.</p></section>
 <section><h2>What to explore</h2><p>The screenshots below follow an uploaded policy from the knowledge map into its extracted text. The repository also supports OpenAI-compatible local providers for running the question-answering workflow with a configured model.</p></section>
     <section><h2>System flow</h2>
     <ol class="flow"><li>Upload a file or folder</li><li>Extract and index its text</li><li>Retrieve passages for a question</li><li>Inspect the answer and its sources</li></ol></section></div></div>
