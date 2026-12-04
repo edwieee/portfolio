@@ -56,18 +56,17 @@ export const projects = [
   },
   {
     slug: 'lore', showOnHomepage: true, title: 'LORE', kind: 'Case study', field: 'Knowledge systems',
-    subtitle: 'A workspace that remembers.',
-    summary: 'A knowledge assistant that connects documents, decisions and working rules to the projects they belong to.',
+    subtitle: 'Ask a project question and inspect the documents behind the answer.',
+    summary: 'LORE turns uploaded files into a searchable project workspace. Ask a question, inspect the cited passages and keep the working rules that should carry into the next task.',
     image: 'brain', plate: 'Base of the brain',
-    tools: ['React', 'TypeScript', 'Node.js', 'SQLite FTS5'],
+    tools: ['React', 'TypeScript', 'Express', 'SQLite FTS5'],
     sections: [
-      ['The problem', 'A proposal might live in a document while the rule for approving it lives in someone’s head. To help draft the next proposal, an assistant needs both. LORE keeps project records, source documents and explicit working rules in a persistent workspace.'],
-      ['The adaptation', 'LORE builds on the MYND prototype. The adaptation adds the public entrance and editorial identity, and addresses browser navigation and document uploads. The retrieval, memory and task systems come from the upstream application.'],
-      ['From upload to answer', 'The browser sends a document to an Express API. The server extracts its text and stores it with source metadata in the signed-in account’s SQLite index. When a question arrives, full-text search retrieves relevant passages. The configured model receives those passages alongside project context and memory. The interface streams the answer and lets the reader open its sources.'],
-      ['Where the boundaries matter', 'Uploading a second file should preserve the first. LORE treats individual uploads as additions and reconciles folder uploads against the selected folder’s snapshot. Account context also follows each asynchronous request so that retrieval stays inside the right workspace.'],
-      ['Working with the evidence', 'The knowledge map opens indexed material for inspection. Memory lets a user review and correct working rules. Tasks can hold a draft for revision, and supported external actions have approval checks. Generating answers requires a configured model provider.']
+      ['The problem', 'A proposal can describe what a team agreed to deliver while a separate policy explains who must approve it. LORE brings documents, decisions and working rules into the same account so a reader can trace an answer back to its source.'],
+      ['How it works', 'The browser sends selected documents to an Express API. The server extracts text and indexes it in SQLite. A question retrieves relevant passages, and a configured model uses them alongside project context to draft a response with sources.'],
+      ['What I changed', 'I adapted the MYND prototype for LORE, including the public landing page, browser navigation and document uploads. Individual files are added to the index. Selecting a folder updates that folder’s indexed snapshot. MYND supplies the underlying retrieval, memory, task and approval systems.'],
+      ['What to explore', 'The screenshots below follow an uploaded policy from the knowledge map into its extracted text. The repository also supports OpenAI-compatible local providers for running the question-answering workflow with a configured model.']
     ],
-    flow: ['Upload a document', 'Extract and index text', 'Retrieve passages', 'Answer with sources'],
+    flow: ['Upload a file or folder', 'Extract and index its text', 'Retrieve passages for a question', 'Inspect the answer and its sources'],
     gallery: [
       ['lore-landing','The public entrance','The engraved brain introduces how documents and decisions move into the workspace.'],
       ['lore-map','Inside the knowledge map','The local verification account contains uploaded documents that can be opened from the list.'],

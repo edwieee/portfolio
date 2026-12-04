@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A knowledge assistant that connects documents, decisions and working rules to the projects they belong to.">
+  <meta name="description" content="LORE turns uploaded files into a searchable project workspace. Ask a question, inspect the cited passages and keep the working rules that should carry into the next task.">
   <meta name="theme-color" content="#f5f3ec">
   <title>LORE — Edwin Biju</title>
   <link rel="icon" href="../../assets/favicon.svg">
@@ -20,20 +20,19 @@
     </header>
     <main id="main"><a class="back" href="../index.html">← Project index</a>
     <div class="detail-head"><div><span class="meta">Knowledge systems / Case study</span><h1>LORE</h1>
-    <p class="dek">A workspace that remembers.</p></div><div class="plate anatomy">
+    <p class="dek">Ask a project question and inspect the documents behind the answer.</p></div><div class="plate anatomy">
     <img class="plate-image" src="../../assets/projects/brain.webp" alt="" width="655" height="810" loading="lazy">
     <span class="plate-caption">Base of the brain</span>
   </div></div>
     <div class="article"><aside><span class="meta">Technology</span>
-    <ul><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite FTS5</li></ul>
+    <ul><li>React</li><li>TypeScript</li><li>Express</li><li>SQLite FTS5</li></ul>
     <a class="source" href="https://github.com/edwieee/lore">LORE on GitHub (access required) <span class="arrow" aria-hidden="true">↗</span></a><a class="source" href="https://github.com/tobiadonadon1/myynd.prototype">Upstream MYND prototype <span class="arrow" aria-hidden="true">↗</span></a></aside>
-    <div class="prose"><section><h2>The problem</h2><p>A proposal might live in a document while the rule for approving it lives in someone’s head. To help draft the next proposal, an assistant needs both. LORE keeps project records, source documents and explicit working rules in a persistent workspace.</p></section>
-<section><h2>The adaptation</h2><p>LORE builds on the MYND prototype. The adaptation adds the public entrance and editorial identity, and addresses browser navigation and document uploads. The retrieval, memory and task systems come from the upstream application.</p></section>
-<section><h2>From upload to answer</h2><p>The browser sends a document to an Express API. The server extracts its text and stores it with source metadata in the signed-in account’s SQLite index. When a question arrives, full-text search retrieves relevant passages. The configured model receives those passages alongside project context and memory. The interface streams the answer and lets the reader open its sources.</p></section>
-<section><h2>Where the boundaries matter</h2><p>Uploading a second file should preserve the first. LORE treats individual uploads as additions and reconciles folder uploads against the selected folder’s snapshot. Account context also follows each asynchronous request so that retrieval stays inside the right workspace.</p></section>
-<section><h2>Working with the evidence</h2><p>The knowledge map opens indexed material for inspection. Memory lets a user review and correct working rules. Tasks can hold a draft for revision, and supported external actions have approval checks. Generating answers requires a configured model provider.</p></section>
+    <div class="prose"><section><h2>The problem</h2><p>A proposal can describe what a team agreed to deliver while a separate policy explains who must approve it. LORE brings documents, decisions and working rules into the same account so a reader can trace an answer back to its source.</p></section>
+<section><h2>How it works</h2><p>The browser sends selected documents to an Express API. The server extracts text and indexes it in SQLite. A question retrieves relevant passages, and a configured model uses them alongside project context to draft a response with sources.</p></section>
+<section><h2>What I changed</h2><p>I adapted the MYND prototype for LORE, including the public landing page, browser navigation and document uploads. Individual files are added to the index. Selecting a folder updates that folder’s indexed snapshot. MYND supplies the underlying retrieval, memory, task and approval systems.</p></section>
+<section><h2>What to explore</h2><p>The screenshots below follow an uploaded policy from the knowledge map into its extracted text. The repository also supports OpenAI-compatible local providers for running the question-answering workflow with a configured model.</p></section>
     <section><h2>System flow</h2>
-    <ol class="flow"><li>Upload a document</li><li>Extract and index text</li><li>Retrieve passages</li><li>Answer with sources</li></ol></section></div></div>
+    <ol class="flow"><li>Upload a file or folder</li><li>Extract and index its text</li><li>Retrieve passages for a question</li><li>Inspect the answer and its sources</li></ol></section></div></div>
 <section><div class="section-title"><h2>Inside the application</h2></div><div class="gallery"><figure>
     <a href="../../assets/projects/lore-landing.webp" aria-label="Open full image: The public entrance"><img loading="lazy" src="../../assets/projects/lore-landing.webp" alt="The public entrance in the LORE application"></a>
     <figcaption><strong>The public entrance.</strong> The engraved brain introduces how documents and decisions move into the workspace.</figcaption></figure><figure>
