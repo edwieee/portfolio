@@ -79,6 +79,59 @@ export const projects = [
     ]
   },
   {
+    "kind": "Case study",
+    "showOnHomepage": true,
+    "slug": "nattuvazhi",
+    "title": "Nattuvazhi",
+    "field": "Cultural mapping",
+    "coverStyle": "ai-agent-platform",
+    "image": "handoff",
+    "plate": "Intersecting orbits",
+    "subtitle": "A living map of Kerala’s cultural traditions.",
+    "summary": "Explore Kerala’s festivals, sacred sites and craft traditions by district. Each map entry opens a cultural record, and local contributions go through curator review.",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "Leaflet",
+      "OpenStreetMap",
+      "Supabase"
+    ],
+    "sections": [
+      [
+        "The problem",
+        "A map pin can tell you where a performance takes place. It rarely tells you when to visit, what the tradition means locally or which customs visitors should respect. Nattuvazhi connects those details to the place."
+      ],
+      [
+        "How it works",
+        "Readers can filter the directory by district and category, select a marker and open the corresponding record. Festival pages give time-sensitive events their own place alongside the cultural listings."
+      ],
+      [
+        "Engineering decisions",
+        "The map loads Leaflet on the client. A separate contribution form accepts descriptions and photographs. With Supabase configured, authenticated curator actions can request changes, reject an entry or publish an approved listing."
+      ],
+      [
+        "What to explore",
+        "Pick a district in Explore, open a cultural listing, then compare its visitor guidance with the event calendar. The source also includes the submission-to-publication workflow."
+      ]
+    ],
+    "flow": [
+      "Filter a district",
+      "Select a map marker",
+      "Open the cultural record",
+      "Read the visitor guidance"
+    ],
+    "links": [
+      [
+        "Explore the cultural map",
+        "https://naatuvazhi.vercel.app/"
+      ],
+      [
+        "Source on GitHub",
+        "https://github.com/edwieee/naatuvazhi"
+      ]
+    ]
+  },
+  {
     slug: 'pulse-study', title: 'Pulse Study', kind: 'Research brief', field: 'AI forensics',
     subtitle: 'Reading a pulse in portrait video.',
     summary: 'Could tiny changes in facial colour help an analyst assess the authenticity of a video?',
