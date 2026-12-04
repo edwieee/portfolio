@@ -34,7 +34,7 @@ function homeSection() {
   return `${dock('', 'introduction')}
 <section class="v2 v2-home" id="projects-2" aria-labelledby="v2-heading">
   <div class="v2-wrap"><header class="v2-heading">
-    <h2 id="v2-heading">Projects <em>2.0</em></h2>
+    <h2 id="v2-heading"><em>2</em></h2>
     <a class="v2-jump" href="#v2-register">Project index ↓</a></header>
     <div class="v2-deck" id="upcoming" role="region" aria-label="Project cards">
       <div class="v2-spread">${cards}</div>
@@ -62,11 +62,11 @@ function detail(p, next) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e9eae4"><script src="../../assets/theme.js"></script>
-<title>${html(p.title)} · Projects 2.0 — Edwin Biju</title><meta name="description" content="${html(p.summary)}">
+<title>${html(p.title)} · 2 — Edwin Biju</title><meta name="description" content="${html(p.summary)}">
 <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../edition.css"><link rel="stylesheet" href="../../assets/theme.css"><link rel="stylesheet" href="../../assets/footer.css"><script defer src="../../assets/footer.js"></script><script defer src="../motion.js"></script><script defer src="../navigation.js"></script></head>
 <body class="v2 v2-detail"><a class="v2-skip" href="#article">Skip to case notes</a>
 ${dock('../../index.html', 'projects-2')}
-<div class="v2-wrap"><header class="v2-bar"><a href="../../index.html">edwin.</a><a href="${back}">← Projects 2.0</a><button type="button" class="theme-switch" data-theme-switch hidden><span>Dark mode</span></button></header>
+<div class="v2-wrap"><header class="v2-bar"><a href="../../index.html">edwin.</a><a href="${back}">← 2</a><button type="button" class="theme-switch" data-theme-switch hidden><span>Dark mode</span></button></header>
 <main><header class="v2-intro" id="overview"><div><small>${html(p.kind)} / ${html(p.field)}</small><h1>${html(p.title)}</h1>
 <p class="v2-dek">${html(p.subtitle)}</p><p>${html(p.summary)}</p></div><div class="v2-exhibit">${cover(p,'../../')}</div></header>
 <div class="v2-story" id="article"><aside><nav class="chapter-rail" aria-label="On this page"><small>Contents</small><a href="#overview" aria-current="location">Overview</a>${chapters}
@@ -80,7 +80,7 @@ ${p.example ? `<p class="v2-example-note">Follow a sample scenario through the p
 ${gallery(p)}
 ${p.links?.length ? `<section id="sources"><h2>Sources</h2>${p.links.map(([label,url])=>`<a class="v2-source" href="${html(url)}">${html(label)} ${arrow}</a>`).join('\n')}</section>` : ''}
 </article></div></main>
-<nav class="v2-bar v2-end" aria-label="Project navigation"><a href="${back}">← Projects 2.0</a>${next && next !== p ? `<a href="../${next.slug}/index.html">Next · ${html(next.title)} →</a>` : ''}</nav></div>
+<nav class="v2-bar v2-end" aria-label="Project navigation"><a href="${back}">← 2</a>${next && next !== p ? `<a href="../${next.slug}/index.html">Next · ${html(next.title)} →</a>` : ''}</nav></div>
 ${portfolioFooter('../../')}</body></html>\n`;
 }
 
@@ -92,11 +92,11 @@ for (const project of collection) {
 }
 
 const home = new URL('../index.html',directory);
-const start = '<!-- Projects 2.0: begin -->';
-const end = '<!-- Projects 2.0: end -->';
+const start = '<!-- Project collection: begin -->';
+const end = '<!-- Project collection: end -->';
 const page = await readFile(home,'utf8');
 const a = page.indexOf(start), b = page.indexOf(end);
-if (a < 0 || b < a) throw new Error('Homepage Projects 2.0 markers are missing');
+if (a < 0 || b < a) throw new Error('Homepage project collection markers are missing');
 const updated = page.slice(0,a+start.length)+'\n'+homeSection()+'\n'+page.slice(b);
 const footerStart = '<!-- Portfolio footer: begin -->';
 const footerEnd = '<!-- Portfolio footer: end -->';

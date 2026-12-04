@@ -1,4 +1,4 @@
-# Projects 2.0
+# 2
 
 ## Show or hide a card
 
@@ -18,4 +18,4 @@ The first visible collection entry leads the homepage deck. The other covers use
 
 ## Add a case study
 
-Add an entry to `content/projects.mjs` with a unique slug, title, field, summary, subtitle, tools, sections, workflow and source links. Set `kind` to `Case study` and include `showOnHomepage: true`. Use `coverStyle` to reuse an existing Projects 2.0 illustration and palette. See ClaimTrail for a complete example.
+Add an entry to `content/projects.mjs` with a unique slug, title, field, summary, subtitle, tools, sections, workflow and source links. Set `kind` to `Case study` and include `showOnHomepage: true`. Use `coverStyle` to reuse an existing project illustration and palette. See ClaimTrail for a complete example.
