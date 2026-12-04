@@ -29,7 +29,6 @@ export function portfolioFooter(root) {
       <div><h2>Pages</h2><ul>
         <li><a href="${home}#introduction">Home</a></li>
         <li><a href="${home}#about">About</a></li>
-        <li><a href="${root}projects/index.html">Projects</a></li>
         <li><a href="${home}#projects-2">Projects 2.0</a></li>
       </ul></div>
       <div><h2>Projects</h2><ul>

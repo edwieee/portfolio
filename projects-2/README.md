@@ -14,8 +14,8 @@ node scripts/build-projects.mjs
 node projects-2/build.mjs
 ```
 
-The first visible collection entry leads the homepage deck. The other covers use a stable shuffle. The homepage index, footer and next-project links use the visible selection. The original archive lists visible entries from its own catalogue.
+The first visible collection entry leads the homepage deck. The other covers use a stable shuffle. The homepage index, footer and next-project links use the visible selection. Old archive URLs redirect to the homepage collection or the matching case study.
 
 ## Add a case study
 
-Add an entry to `content/projects.mjs` with a unique slug, title, field, summary, subtitle, tools, sections, workflow and source links. Set `kind` to `Case study` and include `showOnHomepage: true`. Use `coverStyle` to reuse an existing Projects 2.0 illustration and palette. The archive uses the separate `image` and `plate` fields. See ClaimTrail for a complete example.
+Add an entry to `content/projects.mjs` with a unique slug, title, field, summary, subtitle, tools, sections, workflow and source links. Set `kind` to `Case study` and include `showOnHomepage: true`. Use `coverStyle` to reuse an existing Projects 2.0 illustration and palette. See ClaimTrail for a complete example.
