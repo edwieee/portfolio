@@ -7,8 +7,9 @@ const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
 const number = value => String(value).padStart(2, '0');
-const cases = projects.filter(p => p.kind === 'Case study');
-const briefs = projects.filter(p => p.kind !== 'Case study');
+const published = projects.filter(p => p.showOnHomepage);
+const cases = published.filter(p => p.kind === 'Case study');
+const briefs = published.filter(p => p.kind !== 'Case study');
 
 function frame(title, description, root, content, isIndex = false) {
   const archive = root + 'projects/index.html';
@@ -73,7 +74,7 @@ function indexPage() {
   const lead = cases.find(p => p.featured);
   const sections = `<div class="index-title"><h1>Project <em>index</em></h1>
     <div class="index-links"><a href="#work">Case studies <span>${number(cases.length)}</span></a>
-    <a href="#briefs">Research &amp; concepts <span>${number(briefs.length)}</span></a></div></div>
+    ${briefs.length ? `<a href="#briefs">Research &amp; concepts <span>${number(briefs.length)}</span></a>` : ''}</div></div>
     <div id="work">${lead ? feature(lead) : ''}${group('Case studies', cases.filter(p => p !== lead), 'case-studies')}</div>
     ${group('Research &amp; concepts', briefs, 'briefs')}`;
   return frame('Project index', 'Engineering case studies and research briefs by Edwin Biju.', '../', sections, true);
@@ -81,7 +82,7 @@ function indexPage() {
 
 function detail(p) {
   const root = '../../';
-  const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const next = published[(published.indexOf(p) + 1) % published.length];
   const figures = (p.gallery || []).map(([src,title,caption]) => `<figure>
     <a href="${root}assets/projects/${escape(src)}.webp" aria-label="Open full image: ${escape(title)}"><img loading="lazy" src="${root}assets/projects/${escape(src)}.webp" alt="${escape(title)} in the ${escape(p.title)} application"></a>
     <figcaption><strong>${escape(title)}.</strong> ${escape(caption)}</figcaption></figure>`).join('');
@@ -95,7 +96,7 @@ function detail(p) {
     <section><h2>${p.kind === 'Case study' ? 'System flow' : 'Proposed flow'}</h2>
     <ol class="flow">${p.flow.map(step=>`<li>${escape(step)}</li>`).join('')}</ol></section></div></div>
 ${figures ? `<section><div class="section-title"><h2>Inside the application</h2></div><div class="gallery">${figures}</div></section>` : ''}
-    <a class="next" href="../${escape(next.slug)}/index.html"><span class="meta">Next entry</span><span>${escape(next.title)} →</span></a>`;
+    ${next && next !== p ? `<a class="next" href="../${escape(next.slug)}/index.html"><span class="meta">Next entry</span><span>${escape(next.title)} →</span></a>` : ''}`;
   return frame(p.title, p.summary, root, article);
 }
 

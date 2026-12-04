@@ -1,3 +1,5 @@
+import { homepageProjects } from '../projects-2/collection.mjs';
+
 export function portfolioFooter(root) {
   const home = root ? root + 'index.html' : '';
   return `<footer class="portfolio-footer" id="colophon" aria-label="Portfolio footer">
@@ -31,10 +33,7 @@ export function portfolioFooter(root) {
         <li><a href="${home}#projects-2">Projects 2.0</a></li>
       </ul></div>
       <div><h2>Projects</h2><ul>
-        <li><a href="${root}projects-2/lore/index.html">LORE</a></li>
-        <li><a href="${root}projects-2/pulse-study/index.html">Pulse Study</a></li>
-        <li><a href="${root}projects-2/passage-index/index.html">Passage Index</a></li>
-        <li><a href="${root}projects-2/meter-book/index.html">Meter Book</a></li>
+        ${homepageProjects.map(p => `<li><a href="${root}projects-2/${p.slug}/index.html">${p.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</a></li>`).join('\n        ')}
       </ul></div>
       <div><h2>Elsewhere</h2><ul>
         <li><a href="https://github.com/edwieee">GitHub</a></li>

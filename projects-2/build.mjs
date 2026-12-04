@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dock } from './dock.mjs';
-import { collection } from './collection.mjs';
+import { collection, homepageProjects } from './collection.mjs';
 import { portfolioFooter } from '../scripts/footer.mjs';
 
 const directory = new URL('./', import.meta.url);
@@ -12,7 +12,7 @@ const arrow = '<span aria-hidden="true">↗</span>';
 const count = n => String(n).padStart(2, '0');
 
 function cover(p, root) {
-  return `<span class="v2-print${p.example ? ' v2-concept-print' : ''}" data-cover="${html(p.slug)}">
+  return `<span class="v2-print${p.example ? ' v2-concept-print' : ''}" data-cover="${html(p.coverStyle || p.slug)}">
     <img src="${root}projects-2/art/${html(p.cover)}" alt="" loading="lazy">
     <span class="v2-imprint">${p.example ? html(p.kind) : html(p.field)}</span>
     <span class="v2-signature">${html(p.title)}</span>
@@ -22,13 +22,13 @@ function cover(p, root) {
 
 function homeSection() {
   // A stable shuffle keeps a returning reader's place and preserves the index order.
-  const [lead, ...rest] = collection;
+  const [lead, ...rest] = homepageProjects;
   const shuffled = rest.map(project => ({
     project, rank: createHash('sha256').update('projects-2:' + project.slug).digest('hex')
   })).sort((a,b) => a.rank.localeCompare(b.rank));
-  const deck = [lead, ...shuffled.map(entry => entry.project)];
+  const deck = [...(lead ? [lead] : []), ...shuffled.map(entry => entry.project)];
   const cards = deck.map(p => `<a class="v2-card" href="projects-2/${p.slug}/index.html" aria-label="Read ${html(p.title)} — ${html(p.kind)}">${cover(p, '')}</a>`).join('\n');
-  const rows = collection.map(p => `<li><a class="v2-row" href="projects-2/${p.slug}/index.html">
+  const rows = homepageProjects.map(p => `<li><a class="v2-row" href="projects-2/${p.slug}/index.html">
     <span><small>${html(p.field)} · ${html(p.kind)}</small><strong>${html(p.title)}</strong></span>
     <span class="v2-desc">${html(p.summary)}</span>${arrow}</a></li>`).join('\n');
   return `${dock('', 'introduction')}
@@ -44,7 +44,7 @@ function homeSection() {
       <button type="button" data-pan="1" aria-label="Pan cards right" aria-controls="upcoming">→</button>
     </div>
     <section id="v2-register" aria-labelledby="v2-index-title"><div class="v2-register-heading">
-    <h3 id="v2-index-title">The index</h3><span>${count(collection.length)} entries</span></div>
+    <h3 id="v2-index-title">The index</h3><span>${count(homepageProjects.length)} ${homepageProjects.length === 1 ? 'entry' : 'entries'}</span></div>
     <ul class="v2-register">${rows}</ul></section>
   </div></section>`;
 }
@@ -80,14 +80,15 @@ ${p.example ? `<p class="v2-example-note">Follow a sample scenario through the p
 ${gallery(p)}
 ${p.links?.length ? `<section id="sources"><h2>Sources</h2>${p.links.map(([label,url])=>`<a class="v2-source" href="${html(url)}">${html(label)} ${arrow}</a>`).join('\n')}</section>` : ''}
 </article></div></main>
-<nav class="v2-bar v2-end" aria-label="Project navigation"><a href="${back}">← Projects 2.0</a><a href="../${next.slug}/index.html">Next · ${html(next.title)} →</a></nav></div>
+<nav class="v2-bar v2-end" aria-label="Project navigation"><a href="${back}">← Projects 2.0</a>${next && next !== p ? `<a href="../${next.slug}/index.html">Next · ${html(next.title)} →</a>` : ''}</nav></div>
 ${portfolioFooter('../../')}</body></html>\n`;
 }
 
-for (const [i, project] of collection.entries()) {
+for (const project of collection) {
+  const next = homepageProjects[(homepageProjects.indexOf(project) + 1) % homepageProjects.length];
   const folder = new URL(project.slug + '/',directory);
   await mkdir(folder,{recursive:true});
-  await writeFile(new URL('index.html',folder), detail(project,collection[(i+1)%collection.length]));
+  await writeFile(new URL('index.html',folder), detail(project,next));
 }
 
 const home = new URL('../index.html',directory);

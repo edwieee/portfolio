@@ -1,10 +1,64 @@
 // Published work and proposed studies share one card and page format.
 export const projects = [
   {
-    slug: 'lore', title: 'LORE', kind: 'Case study', field: 'Knowledge systems',
+    "kind": "Case study",
+    "showOnHomepage": true,
+    "slug": "claimtrail",
+    "title": "ClaimTrail",
+    "field": "Security review",
+    "subtitle": "From a questionnaire row to the evidence behind the answer.",
+    "summary": "Review a customer’s security questionnaire alongside policy PDFs and repository evidence. Each question has a draft, supporting material and a review decision.",
+    "coverStyle": "rag-intelligence",
+    "image": "passages",
+    "plate": "Layered evidence",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "ExcelJS",
+      "PDF.js",
+      "GitHub API"
+    ],
+    "sections": [
+      [
+        "The problem",
+        "When a customer asks how a team protects its data, the answer often sits across a spreadsheet, a policy and a codebase. ClaimTrail gives the reviewer one place to compare a proposed answer with those sources."
+      ],
+      [
+        "How it works",
+        "An assessment starts with an Excel questionnaire. The upload handler extracts question rows, and the reviewer attaches policy PDFs or connects a GitHub repository. The review workspace brings each claim together with its retrieved evidence."
+      ],
+      [
+        "Engineering decisions",
+        "Explicit rules check selected security requirements. A separate conflict analyzer flags potential discrepancies for review. Model-assisted drafting is optional, so a reviewer can inspect the underlying evidence independently of the generated wording."
+      ],
+      [
+        "What to explore",
+        "Open the question review workspace, follow a claim to its evidence, and inspect any findings before approving an answer for export. The checks cover selected requirements and leave the final judgment with the reviewer."
+      ]
+    ],
+    "flow": [
+      "Import an Excel questionnaire",
+      "Attach policy or repository evidence",
+      "Evaluate each claim",
+      "Review answers and export"
+    ],
+    "links": [
+      [
+        "Open ClaimTrail",
+        "https://claimtraill.vercel.app/"
+      ],
+      [
+        "Source on GitHub",
+        "https://github.com/edwieee/claimtrail"
+      ]
+    ],
+    "featured": true
+  },
+  {
+    slug: 'lore', showOnHomepage: true, title: 'LORE', kind: 'Case study', field: 'Knowledge systems',
     subtitle: 'A workspace that remembers.',
     summary: 'A knowledge assistant that connects documents, decisions and working rules to the projects they belong to.',
-    image: 'brain', plate: 'Base of the brain', featured: true,
+    image: 'brain', plate: 'Base of the brain',
     tools: ['React', 'TypeScript', 'Node.js', 'SQLite FTS5'],
     sections: [
       ['The problem', 'A proposal might live in a document while the rule for approving it lives in someone’s head. To help draft the next proposal, an assistant needs both. LORE keeps project records, source documents and explicit working rules in a persistent workspace.'],
