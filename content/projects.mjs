@@ -132,6 +132,58 @@ export const projects = [
     ]
   },
   {
+    "kind": "Case study",
+    "showOnHomepage": true,
+    "slug": "talyn",
+    "title": "TALYN",
+    "field": "Job search",
+    "coverStyle": "meter-book",
+    "image": "meter",
+    "plate": "Graduated dial",
+    "subtitle": "AI engineering roles, straight from employer job boards.",
+    "summary": "Search AI and applications engineering openings across employer feeds, combine company and remote filters, and apply on the original job posting.",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Ashby Job Posting API"
+    ],
+    "sections": [
+      [
+        "The problem",
+        "Engineering roles that involve applied AI appear under different titles across company career sites. TALYN gives candidates one searchable list and sends them back to the employer to apply."
+      ],
+      [
+        "How it works",
+        "The server fetches configured Ashby boards, normalizes their listings, filters for relevant roles and combines the results by publication time. The browser filters that list by search text, company and remote status."
+      ],
+      [
+        "Engineering decisions",
+        "Each employer has a separate cache entry. Feed reads run in bounded batches with a timeout per request. A failing board can leave a gap or a stale snapshot while results from other employers remain available."
+      ],
+      [
+        "What to explore",
+        "The repository includes the role-matching rules, feed aggregation logic and tests for the job data. The Apply action points to the employer’s posting, keeping the application and its status with the employer."
+      ]
+    ],
+    "flow": [
+      "Read employer boards",
+      "Normalize and filter roles",
+      "Search the combined list",
+      "Apply with the employer"
+    ],
+    "links": [
+      [
+        "Source on GitHub",
+        "https://github.com/edwieee/talyn"
+      ],
+      [
+        "Read the job-data tests",
+        "https://github.com/edwieee/talyn/blob/main/tests/jobs.test.ts"
+      ]
+    ]
+  },
+  {
     slug: 'pulse-study', title: 'Pulse Study', kind: 'Research brief', field: 'AI forensics',
     subtitle: 'Reading a pulse in portrait video.',
     summary: 'Could tiny changes in facial colour help an analyst assess the authenticity of a video?',
