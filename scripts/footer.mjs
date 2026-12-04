@@ -29,7 +29,7 @@ export function portfolioFooter(root) {
       <div><h2>Pages</h2><ul>
         <li><a href="${home}#introduction">Home</a></li>
         <li><a href="${home}#about">About</a></li>
-        <li><a href="${home}#projects-2">2</a></li>
+        <li><a href="${home}#projects-2">Projects</a></li>
       </ul></div>
       <div><h2>Projects</h2><ul>
         ${homepageProjects.map(p => `<li><a href="${root}projects-2/${p.slug}/index.html">${p.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</a></li>`).join('\n        ')}
