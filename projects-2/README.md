@@ -1,10 +1,21 @@
 # Projects 2.0
 
-The homepage card deck and its detail pages are generated as static HTML. The first collection entry leads the deck. The remaining covers use a stable shuffle based on their slugs. The text index and next-project navigation follow collection order.
+## Show or hide a card
 
-1. Add a project in `collection.mjs`. Use `include(slug)` for a project from `content/projects.mjs`, or append a standalone object with the same fields and a `cover` filename to the exported array for a Projects 2.0-only entry.
-2. Give it a unique lowercase URL slug. Supply its title, field, kind, subtitle, summary, tools, narrative sections and flow steps. Optional gallery entries use the existing portfolio screenshot format. Optional links are label/URL pairs for repositories, papers or live demos.
-3. Put the cover in `projects-2/art/`. The existing covers are 840 × 540 pixels. Keep the upper-left and lower-left corners clear for the live HTML labels. Record image credits beside the art.
-4. From the repository root run `node projects-2/build.mjs`. Commit the regenerated homepage, detail pages and new assets. The generator owns only the marked homepage section and the individual pages in this directory.
+Set `showOnHomepage: true` on the entry to publish it. Set it to `false` or omit it to hide the card and its discovery links. The generator keeps the project data, artwork and directly addressable detail page.
 
-The deck, register and reading pages use ordinary links. Fine-pointer tilt, ink highlights and staggered entrances progressively enhance them. Reduced-motion preferences suppress motion effects.
+- LORE, Pulse Study, Passage Index, Meter Book and the other implemented case studies live in `content/projects.mjs`.
+- The five upcoming concepts live in `projects-2/concepts.mjs`. Set the flag on the individual brief. Update its copy and classification to reflect its implementation before featuring it as shipped work.
+
+Run both generators from the repository root, then commit the source and regenerated HTML together:
+
+```sh
+node scripts/build-projects.mjs
+node projects-2/build.mjs
+```
+
+The first visible collection entry leads the homepage deck. The other covers use a stable shuffle. The homepage index, footer and next-project links use the visible selection. The original archive lists visible entries from its own catalogue.
+
+## Add a case study
+
+Add an entry to `content/projects.mjs` with a unique slug, title, field, summary, subtitle, tools, sections, workflow and source links. Set `kind` to `Case study` and include `showOnHomepage: true`. Use `coverStyle` to reuse an existing Projects 2.0 illustration and palette. The archive uses the separate `image` and `plate` fields. See ClaimTrail for a complete example.
