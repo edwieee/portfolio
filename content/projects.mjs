@@ -184,6 +184,58 @@ export const projects = [
     ]
   },
   {
+    "kind": "Case study",
+    "showOnHomepage": true,
+    "slug": "better-than-mona-lisa",
+    "title": "Better Than Mona Lisa",
+    "field": "Creative development",
+    "coverStyle": "passage-index",
+    "image": "trace",
+    "plate": "Contour lines",
+    "subtitle": "A digital museum with a room for every painting.",
+    "summary": "Browse 42 public-domain paintings on a continuous gallery wall or follow one of eight themed collections. Each viewing room links to the museum’s original artwork record.",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "Three.js",
+      "GSAP"
+    ],
+    "sections": [
+      [
+        "The problem",
+        "A gallery wall encourages exploration, but an individual painting needs a stable address, legible context and a source. This museum connects a freely pannable wall to a conventional catalogue."
+      ],
+      [
+        "How it works",
+        "The entrance opens into a gallery that visitors can navigate by dragging, scrolling or using the keyboard. Selecting a work opens a dedicated viewing room with artist, medium and collection information drawn from National Gallery of Art records."
+      ],
+      [
+        "Engineering decisions",
+        "The renderer packs paintings and captions into a texture atlas. A fragment shader repeats that wall across the viewport. Pointer selection uses the same coordinate mapping, so clicking a distorted tile opens the corresponding painting."
+      ],
+      [
+        "What to explore",
+        "Each collection has its own sequence and each painting has a shareable route. Reduced-motion preferences or unavailable WebGL switch the gallery to a scrollable grid of links that reaches the same viewing rooms."
+      ]
+    ],
+    "flow": [
+      "Enter the gallery",
+      "Explore a wall or collection",
+      "Open a painting",
+      "Follow its museum record"
+    ],
+    "links": [
+      [
+        "Source on GitHub",
+        "https://github.com/edwieee/betterthanmonalisa"
+      ],
+      [
+        "Inspect the gallery renderer",
+        "https://github.com/edwieee/betterthanmonalisa/blob/main/lib/gallery-scene.ts"
+      ]
+    ]
+  },
+  {
     slug: 'pulse-study', title: 'Pulse Study', kind: 'Research brief', field: 'AI forensics',
     subtitle: 'Reading a pulse in portrait video.',
     summary: 'Could tiny changes in facial colour help an analyst assess the authenticity of a video?',
