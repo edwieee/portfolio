@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/projects",
+      "destination": "/#projects-2",
+      "permanent": true
+    },
+    {
+      "source": "/projects/index.html",
+      "destination": "/#projects-2",
+      "permanent": true
+    }
+  ]
+}
