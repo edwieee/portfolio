@@ -66,3 +66,26 @@
   .footer-profile { gap: 8px; }
   .portfolio-footer .footer-links a { font-size: 14px; }
 }
+
+/* The specimen uses the outer margin when it can clear the reading column. */
+.portfolio-footer { position: relative; }
+footer-fish {
+  display: block;
+  width: min(100%, 300px);
+  height: clamp(248px, 64vw, 294px);
+  margin: 0 auto 18px;
+  pointer-events: none;
+}
+footer-fish canvas { display: block; width: 100%; height: 100%; }
+@media (min-width: 1060px) {
+  footer-fish {
+    position: absolute;
+    width: min(336px, calc((100% - 574px) / 2 - 28px));
+    height: auto;
+    aspect-ratio: 0.96;
+    left: max(14px, calc((100% - 574px) / 4 - 168px));
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}

@@ -41,9 +41,11 @@ export function portfolioFooter(root) {
         <li><a href="mailto:edwinbiju135@gmail.com">Email</a></li>
       </ul></div>
     </nav>
+    <footer-fish aria-hidden="true"></footer-fish>
     <div class="footer-base"><p>© 2026 Edwin Biju · Portfolio</p>
       <span class="footer-clock"><abbr title="India Standard Time">IST</abbr> <time data-clock hidden></time></span>
     </div>
   </div>
-</footer>`;
+</footer>
+<script defer src="${root}assets/footer-fish.js"></script>`;
 }
