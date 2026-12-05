@@ -31,6 +31,7 @@
   const glyphs = '.:+359S0X8';
   const tau = 2 * Math.PI;
   const tile = 36;
+  const frameInterval = 1000 / 60;
   const clamp = value => Math.max(0, Math.min(1, value));
 
   function surface(width, height) {
@@ -163,16 +164,17 @@
       this.canvas.height = Math.round(height * ratio);
       this.glow.width = Math.ceil(width / 3);
       this.glow.height = Math.ceil(height / 3);
-      this.scale = Math.min(width / 429, height / 448);
+      this.scale = Math.min(width / 449, height / 476);
       const compact = this.scale < .69;
       this.cells = makeCells(compact);
-      this.glyphSize = compact ? 21 : 18;
+      this.glyphSize = compact ? 22 : 18;
       this.sync();
     }
 
     sync = () => {
       cancelAnimationFrame(this.frame);
       this.previous = 0;
+      this.nextPaint = 0;
       if (!this.visible || document.hidden || !this.cells) return;
       this.paint();
       if (!this.motion.matches) this.frame = requestAnimationFrame(this.tick);
@@ -181,7 +183,11 @@
     tick = now => {
       if (this.previous) this.phase += Math.min((now - this.previous) / 1000, .05) * tau / 8;
       this.previous = now;
-      this.paint();
+      if (!this.nextPaint || now - this.nextPaint > frameInterval) this.nextPaint = now;
+      if (now + .4 >= this.nextPaint) {
+        this.paint();
+        this.nextPaint += frameInterval;
+      }
       this.frame = requestAnimationFrame(this.tick);
     };
 
@@ -191,8 +197,8 @@
       // A travelling bend starts behind the head. Its normal turns with the
       // spine as the tail changes direction, keeping the taper continuous.
       let lastRow = -1, bendX, bendY, finWave, lightWave;
-      const cx = width * .5 + scale * 5 * s(phase);
-      const cy = height * .5 + scale * 4 * s(phase * 2 - .7);
+      const cx = width * .5 + scale * (5 * s(phase) - 10);
+      const cy = height * .5 + scale * (4 * s(phase * 2 - .7) - 15);
       glowCtx.setTransform(1, 0, 0, 1, 0, 0);
       glowCtx.clearRect(0, 0, this.glow.width, this.glow.height);
       glowCtx.globalCompositeOperation = this.dark ? 'lighter' : 'source-over';
@@ -216,7 +222,7 @@
         c.py = c.y + bendY + 8 * fin * finWave + .85 * s(lightWave - c.x * .03);
         c.light = clamp((c.tone - .24) * 1.35 + .09 * caustic + .045 * s(phase * 2 + c.seed));
         c.opacity = (c.edge ? .72 + .24 * s(lightWave + c.seed) : .96) * (.71 + .29 * c.light);
-        glowCtx.globalAlpha = c.opacity * (.16 + .6 * c.light * c.light);
+        glowCtx.globalAlpha = c.opacity * (.15 + .50 * c.light * c.light);
         glowCtx.drawImage(this.halo, c.px - 26, c.py - 26, 52, 52);
       }
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
