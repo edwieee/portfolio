@@ -19,8 +19,10 @@
     const button = document.querySelector('[data-theme-switch]');
     if (!button) return;
     const next = theme === 'dark' ? 'Light' : 'Dark';
-    button.querySelector('span').textContent = next + ' mode';
-    button.setAttribute('aria-label', 'Switch to ' + next.toLowerCase() + ' mode');
+    const label = button.querySelector('span');
+    if (label) label.textContent = next + ' mode';
+    button.title = 'Switch to ' + next.toLowerCase() + ' mode';
+    button.setAttribute('aria-label', button.title);
     button.hidden = false;
   }
 
