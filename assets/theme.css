@@ -22,7 +22,6 @@
   --focus: #95642e;
 }
 :root:not([data-theme="dark"]) :is(.hero h1 em, .about h2 em) { color: #874c38; }
-:root:not([data-theme="dark"]) .portrait-print { box-shadow: 0 12px 25px -14px #181c2499; }
 :root:not([data-theme="dark"]) .v2-print {
   box-shadow: 0 1px 1px #2225, 0 8px 12px -6px #1d24244d, 0 21px 25px -17px #1d24248a;
 }
@@ -75,7 +74,7 @@ header.v2-bar a:nth-child(2) { margin-left: auto; }
   .theme-switch span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body, .v2, .v2-row, .site-header, .v2-heading, .v2-register-heading, .hero .hero-button, .theme-switch {
+  body, .v2, .v2-row, .site-header, .v2-heading, .v2-register-heading, .theme-switch {
     transition: color .22s ease, background-color .22s ease, border-color .22s ease;
   }
   .theme-switch::before { transition: transform .25s ease; }
