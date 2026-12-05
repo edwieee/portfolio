@@ -22,7 +22,6 @@
   --focus: #95642e;
 }
 :root:not([data-theme="dark"]) :is(.hero h1 em, .about h2 em) { color: #874c38; }
-:root:not([data-theme="dark"]) .portrait-print { box-shadow: 0 12px 25px -14px #181c2499; }
 :root:not([data-theme="dark"]) .v2-print {
   box-shadow: 0 1px 1px #2225, 0 8px 12px -6px #1d24244d, 0 21px 25px -17px #1d24248a;
 }
@@ -56,6 +55,12 @@
   min-height: 44px; min-width: 44px; padding: 5px 10px; border: 1px solid var(--rule);
   background: transparent; color: inherit; border-radius: 5px; font: 500 13px/1.2 Arial,sans-serif; cursor: pointer;
 }
+/* Static markup for the shadcn/ui ghost icon button. */
+.theme-switch[data-variant="ghost"] { padding: 0; border: 0; border-radius: 6px; }
+.theme-switch[data-variant="ghost"]:hover { background: var(--dock); }
+.theme-switch[data-variant="ghost"]::before { content: none; }
+.theme-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-theme="dark"]) .theme-sun, [data-theme="dark"] .theme-moon { display: none; }
 .theme-switch[hidden] { display: none; }
 .theme-switch::before {
   content: ""; display: inline-block; width: 14px; height: 14px; box-sizing: border-box;
@@ -69,7 +74,7 @@ header.v2-bar a:nth-child(2) { margin-left: auto; }
   .theme-switch span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body, .v2, .v2-row, .site-header, .v2-heading, .v2-register-heading, .hero .hero-button, .theme-switch {
+  body, .v2, .v2-row, .site-header, .v2-heading, .v2-register-heading, .theme-switch {
     transition: color .22s ease, background-color .22s ease, border-color .22s ease;
   }
   .theme-switch::before { transition: transform .25s ease; }

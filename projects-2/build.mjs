@@ -9,7 +9,6 @@ const html = value => String(value).replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[ch]);
 const arrow = '<span aria-hidden="true">↗</span>';
-const count = n => String(n).padStart(2, '0');
 
 function cover(p, root) {
   return `<span class="v2-print${p.example ? ' v2-concept-print' : ''}" data-cover="${html(p.coverStyle || p.slug)}">
@@ -29,13 +28,12 @@ function homeSection() {
   const deck = [...(lead ? [lead] : []), ...shuffled.map(entry => entry.project)];
   const cards = deck.map(p => `<a class="v2-card" href="projects-2/${p.slug}/index.html" aria-label="Read ${html(p.title)} — ${html(p.kind)}">${cover(p, '')}</a>`).join('\n');
   const rows = homepageProjects.map(p => `<li><a class="v2-row" href="projects-2/${p.slug}/index.html">
-    <span><small>${html(p.field)} · ${html(p.kind)}</small><strong>${html(p.title)}</strong></span>
+    <span><small>${html(p.field)}${p.kind === 'Case study' ? '' : ' · ' + html(p.kind)}</small><strong>${html(p.title)}</strong></span>
     <span class="v2-desc">${html(p.summary)}</span>${arrow}</a></li>`).join('\n');
   return `${dock('', 'introduction')}
 <section class="v2 v2-home" id="projects-2" aria-labelledby="v2-heading">
   <div class="v2-wrap"><header class="v2-heading">
-    <h2 id="v2-heading"><em>Projects</em></h2>
-    <a class="v2-jump" href="#v2-register">Project index ↓</a></header>
+    <h2 id="v2-heading"><em>Projects</em></h2></header>
     <div class="v2-deck" id="upcoming" role="region" aria-label="Project cards">
       <div class="v2-spread">${cards}</div>
     </div>
@@ -44,7 +42,7 @@ function homeSection() {
       <button type="button" data-pan="1" aria-label="Pan cards right" aria-controls="upcoming">→</button>
     </div>
     <section id="v2-register" aria-labelledby="v2-index-title"><div class="v2-register-heading">
-    <h3 id="v2-index-title">The index</h3><span>${count(homepageProjects.length)} ${homepageProjects.length === 1 ? 'entry' : 'entries'}</span></div>
+    <h3 id="v2-index-title">The index</h3></div>
     <ul class="v2-register">${rows}</ul></section>
   </div></section>`;
 }
