@@ -172,6 +172,10 @@ export const projects = [
     ],
     "links": [
       [
+        "Open TALYN",
+        "https://talynn.vercel.app/"
+      ],
+      [
         "Source on GitHub",
         "https://github.com/edwieee/talyn"
       ],
@@ -223,6 +227,10 @@ export const projects = [
       "Follow its museum record"
     ],
     "links": [
+      [
+        "Open Better Than Mona Lisa",
+        "https://betterthanmonalisa.vercel.app/"
+      ],
       [
         "Source on GitHub",
         "https://github.com/edwieee/betterthanmonalisa"

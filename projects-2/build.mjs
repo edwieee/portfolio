@@ -54,6 +54,14 @@ function gallery(p) {
     <figcaption><strong>${html(title)}.</strong> ${html(caption)}</figcaption></figure>`).join('\n')}</section>`;
 }
 
+function exhibit(p) {
+  const art = cover(p, '../../');
+  const primary = p.links?.[0];
+  if (!primary) return `<div class="v2-exhibit">${art}</div>`;
+  const [label, url] = primary;
+  return `<div class="v2-exhibit"><a class="v2-exhibit-link" href="${html(url)}" target="_blank" rel="noreferrer" aria-label="${html(label)} — ${html(p.title)}">${art}</a></div>`;
+}
+
 function detail(p, next) {
   const chapters = p.sections.map(([title],i) => `<a href="#chapter-${i+1}">${html(title)}</a>`).join('\n');
   const back = '../../index.html#projects-2';
@@ -66,7 +74,7 @@ function detail(p, next) {
 ${dock('../../index.html', 'projects-2')}
 <div class="v2-wrap"><header class="v2-bar"><a href="../../index.html">edwin.</a><a href="${back}">← Projects</a><button type="button" class="theme-switch" data-theme-switch hidden><span>Dark mode</span></button></header>
 <main><header class="v2-intro" id="overview"><div><small>${html(p.kind)} / ${html(p.field)}</small><h1>${html(p.title)}</h1>
-<p class="v2-dek">${html(p.subtitle)}</p><p>${html(p.summary)}</p></div><div class="v2-exhibit">${cover(p,'../../')}</div></header>
+<p class="v2-dek">${html(p.subtitle)}</p><p>${html(p.summary)}</p></div>${exhibit(p)}</header>
 <div class="v2-story" id="article"><aside><nav class="chapter-rail" aria-label="On this page"><small>Contents</small><a href="#overview" aria-current="location">Overview</a>${chapters}
 <a href="#flow">${p.example ? 'Illustrated walkthrough' : 'System flow'}</a>${p.gallery?.length ? '<a href="#screens">Application views</a>' : ''}${p.links?.length ? '<a href="#sources">Sources</a>' : ''}</nav></aside>
 <article><div class="v2-tools">${p.tools.map(tool=>`<span>${html(tool)}</span>`).join('')}</div>
